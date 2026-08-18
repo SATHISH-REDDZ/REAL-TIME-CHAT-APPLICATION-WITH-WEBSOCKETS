@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Rooms Directory | Real-Time Chat{% endblock %}
+
+{% block content %}
+<div class="landing-hero">
+    <div class="hero-card" style="max-width: 800px; text-align: left;">
+        <div class="hero-badge">
+            <i class="fa-solid fa-layer-group"></i> Room Directory
+        </div>
+        <h2>Explore & Join Chat Rooms</h2>
+        <p>Browse available public and private chat channels or start a new conversation room.</p>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <a href="{{ url_for('rooms.chat_view') }}" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Return to Chat</a>
+            <a href="{{ url_for('rooms.chat_view') }}?open_create=1" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Create New Room</a>
+        </div>
+
+        <div class="feature-grid">
+            {% for r in rooms %}
+            <div class="feature-item">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3>{% if r.is_private %}<i class="fa-solid fa-lock" style="color: var(--danger);"></i>{% else %}#{% endif %} {{ r.name }}</h3>
+                    <span class="badge">{{ r.room_type | upper }}</span>
+                </div>
+                <p>{{ r.description or 'No description provided.' }}</p>
+                <div style="margin-top: 16px;">
+                    <a href="{{ url_for('rooms.chat_view') }}?room_id={{ r.id }}" class="btn btn-secondary btn-sm" style="font-size: 0.85rem; padding: 6px 12px;">Open Channel</a>
+                </div>
+            </div>
+            {% else %}
+            <p>No rooms created yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

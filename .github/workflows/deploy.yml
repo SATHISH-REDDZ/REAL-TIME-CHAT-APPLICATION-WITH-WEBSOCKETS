@@ -1,0 +1,26 @@
+name: Production Deployment Pipeline
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+
+    - name: Build Docker Image
+      run: |
+        docker build -t chat-app:latest .
+
+    - name: Verify Container Build
+      run: |
+        docker run -d -p 5000:5000 --name test-container chat-app:latest
+        sleep 5
+        docker ps

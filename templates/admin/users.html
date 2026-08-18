@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}User Moderation - Admin Panel{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <header class="admin-header">
+        <div class="brand">
+            <i class="fa-solid fa-users-gear"></i>
+            <h2>User Management & Moderation</h2>
+        </div>
+        <div>
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline">
+                <i class="fa-solid fa-arrow-left"></i> Dashboard
+            </a>
+        </div>
+    </header>
+
+    <div class="admin-content">
+        <section class="admin-panel">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Display Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Account Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>#{{ u.id }}</td>
+                        <td><strong>{{ u.username }}</strong></td>
+                        <td>{{ u.display_name or u.username }}</td>
+                        <td>{{ u.email }}</td>
+                        <td>{% if u.is_admin %}<span class="badge admin">Admin</span>{% else %}<span class="badge user">Member</span>{% endif %}</td>
+                        <td>{% if u.is_banned %}<span class="badge banned">Banned</span>{% else %}<span class="badge active">Active</span>{% endif %}</td>
+                        <td>
+                            <form action="{{ url_for('admin.toggle_ban', user_id=u.id) }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-sm {% if u.is_banned %}btn-secondary{% else %}btn-danger{% endif %}">
+                                    {% if u.is_banned %}Unban{% else %}Ban User{% endif %}
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </div>
+</div>
+{% endblock %}

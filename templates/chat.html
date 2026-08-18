@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Chat Workspace | Real-Time Chat Application{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+{% endblock %}
+
+{% block content %}
+<input type="hidden" id="current-user-id" value="{{ current_user.id }}">
+<input type="hidden" id="current-username" value="{{ current_user.username }}">
+
+<div class="chat-layout">
+    <!-- Overlay for Mobile Sidebar Drawer -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Left Sidebar: Channels, Rooms & Active Users -->
+    <aside class="sidebar" id="app-sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-bolt-lightning"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>Real-Time Chat</h2>
+                    <span class="brand-badge">Enterprise</span>
+                </div>
+            </div>
+            <button class="icon-btn mobile-close-btn" id="close-sidebar-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Quick Search Bar -->
+        <div class="sidebar-search">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="sidebar-search-input" placeholder="Search rooms or users..." autocomplete="off">
+        </div>
+
+        <!-- Rooms Section -->
+        <div class="sidebar-section">
+            <div class="section-header">
+                <span><i class="fa-solid fa-hashtag"></i> ROOMS & CHANNELS</span>
+                <button class="icon-btn" id="open-create-room-btn" title="Create New Room">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+            <ul class="nav-list" id="room-list">
+                {% for r in rooms %}
+                <li class="nav-item {% if loop.first %}active{% endif %}" data-room-id="{{ r.id }}" data-room-name="{{ r.name }}" data-private="{{ 'true' if r.is_private else 'false' }}">
+                    <span class="room-prefix">{% if r.is_private or r.room_type == 'private' %}<i class="fa-solid fa-lock"></i>{% else %}#{% endif %}</span>
+                    <span class="nav-label">{{ r.name }}</span>
+                    {% if r.room_type == 'private' %}<span class="private-badge">Private</span>{% endif %}
+                </li>
+                {% else %}
+                <li class="nav-item active" data-room-id="1" data-room-name="General" data-private="false">
+                    <span class="room-prefix">#</span>
+                    <span class="nav-label">General</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Direct Messages Section -->
+        <div class="sidebar-section flex-1">
+            <div class="section-header">
+                <span><i class="fa-solid fa-comments"></i> DIRECT MESSAGES</span>
+                <span class="badge online-count-badge" id="online-count">0 online</span>
+            </div>
+            <ul class="nav-list" id="user-list">
+                <!-- User items populated dynamically with Initial Avatars and Status Badges -->
+            </ul>
+        </div>
+
+        <!-- Sidebar Footer & Presence Selector -->
+        <div class="sidebar-footer">
+            <div class="user-profile-card">
+                <div class="user-avatar" id="my-avatar">
+                    {{ current_user.username[:2].upper() }}
+                    <span class="presence-dot {{ current_user.status or 'online' }}" id="my-presence-dot"></span>
+                </div>
+                <div class="user-meta">
+                    <span class="user-name">{{ current_user.username }}</span>
+                    <select id="status-select" class="status-select" onchange="changePresenceStatus(this.value)">
+                        <option value="online" {% if current_user.status == 'online' %}selected{% endif %}>🟢 Online</option>
+                        <option value="away" {% if current_user.status == 'away' %}selected{% endif %}>🟡 Away</option>
+                        <option value="dnd" {% if current_user.status == 'dnd' %}selected{% endif %}>🔴 DND</option>
+                        <option value="offline" {% if current_user.status == 'offline' %}selected{% endif %}>⚪ Offline</option>
+                    </select>
+                </div>
+            </div>
+            <div class="footer-actions">
+                <a href="{{ url_for('users.profile') }}" class="icon-btn-footer" title="Profile Settings"><i class="fa-solid fa-gear"></i></a>
+                <a href="{{ url_for('auth.logout') }}" class="icon-btn-footer logout-btn" title="Sign Out"><i class="fa-solid fa-right-from-bracket"></i></a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Chat Canvas -->
+    <main class="chat-main">
+        <header class="chat-header">
+            <div class="header-left">
+                <button class="mobile-toggle-btn" id="mobile-toggle-btn" title="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="room-avatar" id="chat-header-avatar">#</div>
+                <div class="room-info">
+                    <h3 id="chat-title"># General</h3>
+                    <span class="room-desc" id="chat-desc">General discussion room for all members</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn audio-toggle-btn" id="audio-toggle-btn" title="Mute/Unmute Notifications">
+                    <i class="fa-solid fa-volume-high" id="audio-icon"></i>
+                </button>
+                <div class="connection-status connected" id="connection-status">
+                    <span class="status-pulse"></span> Connected
+                </div>
+            </div>
+        </header>
+
+        <div class="messages-container" id="messages-container">
+            <div class="messages-feed" id="messages-feed">
+                <!-- Messages populated dynamically -->
+            </div>
+        </div>
+
+        <footer class="chat-footer">
+            <form id="message-form" class="message-input-box">
+                <div class="input-wrapper">
+                    <input type="text" id="message-input" placeholder="Type message into #General..." autocomplete="off" required>
+                    <button type="submit" class="send-btn" id="send-btn">
+                        <span>Send</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+        </footer>
+    </main>
+</div>
+
+<!-- Modal for Creating Room -->
+<div class="modal" id="create-room-modal" style="display: none;">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-plus-circle"></i> Create New Room</h3>
+            <button type="button" class="close-modal" id="close-modal-btn">&times;</button>
+        </div>
+        <form id="create-room-form">
+            <div class="form-group">
+                <label for="room-name">Room Name</label>
+                <input type="text" id="room-name" placeholder="e.g. python-developers" required>
+            </div>
+            <div class="form-group">
+                <label for="room-desc">Description</label>
+                <input type="text" id="room-desc" placeholder="What is this channel about?">
+            </div>
+            <div class="form-group">
+                <label for="room-type">Room Visibility</label>
+                <select id="room-type">
+                    <option value="public">🌐 Public (Anyone can join)</option>
+                    <option value="private">🔒 Private (Members only)</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-room-btn">Cancel</button>
+                <button type="submit" class="btn btn-primary">Create Room</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
+

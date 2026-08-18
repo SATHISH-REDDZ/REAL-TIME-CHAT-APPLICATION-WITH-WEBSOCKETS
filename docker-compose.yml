@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=docker-secret-key-super-secure
+      - DATABASE_URL=sqlite:///instance/chat.db
+      - FLASK_DEBUG=True
+    volumes:
+      - ./instance:/app/instance

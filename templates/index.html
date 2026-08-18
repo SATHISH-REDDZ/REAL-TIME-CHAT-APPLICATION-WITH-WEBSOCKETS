@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Real-Time Chat App{% endblock %}
+
+{% block content %}
+<div class="landing-hero">
+    <div class="hero-card">
+        <div class="hero-badge">
+            <i class="fa-solid fa-bolt"></i> Real-Time WebSocket Powered
+        </div>
+        <h1>Instant Communication, Unlimited Possibilities</h1>
+        <p>Experience zero-latency bidirectional messaging, persistent chat rooms, typing indicators, and user presence with modern Flask & Socket.IO architecture.</p>
+        
+        <div class="hero-actions">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('chat.chat') }}" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-comments"></i> Enter Chat Dashboard
+                </a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                </a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-secondary btn-lg">
+                    <i class="fa-solid fa-user-plus"></i> Register Account
+                </a>
+                <a href="{{ url_for('chat.chat') }}" class="btn btn-outline btn-lg">
+                    <i class="fa-solid fa-user-ninja"></i> Try Guest Mode
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-item">
+                <i class="fa-solid fa-paper-plane"></i>
+                <h3>Instant Delivery</h3>
+                <p>Messages stream live using WebSocket events without full page reloads.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-users-rectangle"></i>
+                <h3>Chat Rooms</h3>
+                <p>Create public and private rooms with dedicated event channels.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-keyboard"></i>
+                <h3>Typing Indicators</h3>
+                <p>Know when team members are responding with live typing feedback.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Secure Authentication</h3>
+                <p>Powered by Flask-Login, Werkzeug password hashing, and CSRF protection.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
