@@ -194,6 +194,116 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Socket Typing & Reaction Handlers
+    const typingIndicatorBar = document.getElementById('typing-indicator-bar');
+    const typingText = document.getElementById('typing-text');
+
+    socket.on('user_typing', (data) => {
+        if ((data.target_type === 'room' && data.target_id === currentTargetId && currentTargetType === 'room') ||
+            (data.target_type === 'user' && data.target_id === currentUserId && currentTargetType === 'user' && currentTargetId === data.user_id)) {
+            typingText.innerText = `${data.username} is typing...`;
+            typingIndicatorBar.style.display = 'flex';
+            scrollToBottom();
+        }
+    });
+
+    socket.on('user_stop_typing', (data) => {
+        typingIndicatorBar.style.display = 'none';
+    });
+
+    socket.on('message_reaction_updated', (data) => {
+        const msgCard = document.querySelector(`[data-message-id="${data.message_id}"]`);
+        if (msgCard) {
+            let reactBar = msgCard.querySelector('.reaction-bar');
+            if (!reactBar) {
+                reactBar = document.createElement('div');
+                reactBar.className = 'reaction-bar';
+                msgCard.querySelector('.message-body').appendChild(reactBar);
+            }
+            reactBar.innerHTML = '';
+            for (const [emoji, count] of Object.entries(data.reactions)) {
+                const chip = document.createElement('span');
+                chip.className = 'reaction-chip';
+                chip.innerHTML = `${emoji} ${count}`;
+                chip.onclick = () => window.ChatSocket.getSocket().emit('add_reaction', { message_id: data.message_id, reaction: emoji });
+                reactBar.appendChild(chip);
+            }
+        }
+    });
+
+    // Input Typing Emission
+    let typingTimeout = null;
+    if (messageInputEl) {
+        messageInputEl.addEventListener('input', () => {
+            socket.emit('typing', { target_type: currentTargetType, target_id: currentTargetId });
+            clearTimeout(typingTimeout);
+            typingTimeout = setTimeout(() => {
+                socket.emit('stop_typing', { target_type: currentTargetType, target_id: currentTargetId });
+            }, 2000);
+        });
+    }
+
+    // Form Submit Listener
+    if (messageFormEl) {
+        messageFormEl.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const content = messageInputEl.value.trim();
+            if (!content) return;
+
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            socket.emit('stop_typing', { target_type: currentTargetType, target_id: currentTargetId });
+
+            if (currentTargetType === 'room') {
+                window.ChatSocket.sendRoomMessage(currentTargetId, content);
+            } else {
+                window.ChatSocket.sendDirectMessage(currentTargetId, content);
+            }
+            messageInputEl.value = '';
+        });
+    }
+
+    // User Profile Modal Elements
+    const userProfileModal = document.getElementById('user-profile-modal');
+    const closeUserModalBtn = document.getElementById('close-user-modal-btn');
+    const modalUserAvatar = document.getElementById('modal-user-avatar');
+    const modalUserName = document.getElementById('modal-user-name');
+    const modalUserEmail = document.getElementById('modal-user-email');
+    const modalUserBio = document.getElementById('modal-user-bio');
+    const modalUserPresence = document.getElementById('modal-user-presence');
+    const modalSendDmBtn = document.getElementById('modal-send-dm-btn');
+
+    let selectedModalUserId = null;
+
+    if (closeUserModalBtn) {
+        closeUserModalBtn.onclick = () => userProfileModal.style.display = 'none';
+    }
+
+    function openUserProfileModal(userId) {
+        fetch(`/api/users/${userId}`)
+            .then(res => res.json())
+            .then(u => {
+                if (u.id) {
+                    selectedModalUserId = u.id;
+                    const initials = u.username.substring(0, 2).toUpperCase();
+                    modalUserAvatar.innerHTML = `${initials}<span class="presence-dot ${u.status || 'offline'}" id="modal-user-presence"></span>`;
+                    modalUserName.innerText = u.username;
+                    modalUserEmail.innerText = u.email;
+                    modalUserBio.innerText = u.bio || 'No bio provided.';
+                    userProfileModal.style.display = 'flex';
+                }
+            });
+    }
+
+    if (modalSendDmBtn) {
+        modalSendDmBtn.onclick = () => {
+            if (selectedModalUserId) {
+                userProfileModal.style.display = 'none';
+                selectUserDM(selectedModalUserId, modalUserName.innerText);
+            }
+        };
+    }
+
     // User / DM Selection
     function selectUserDM(userId, username, status) {
         if (currentTargetType === 'room') {
@@ -273,21 +383,42 @@ document.addEventListener('DOMContentLoaded', () => {
         const isOwn = (msg.sender_id === currentUserId);
         const card = document.createElement('div');
         card.className = `message-card ${isOwn ? 'own-message' : ''}`;
+        card.dataset.messageId = msg.id;
 
         const initials = msg.sender_username ? msg.sender_username.substring(0, 2).toUpperCase() : 'U';
         const timeStr = msg.created_at ? new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
 
         card.innerHTML = `
-            <div class="user-avatar sm">${initials}</div>
+            <div class="user-avatar sm" style="cursor:pointer;" title="View Profile">${initials}</div>
             <div class="message-body">
                 <div class="msg-header">
-                    <span class="msg-author">${escapeHTML(msg.sender_username)}</span>
+                    <span class="msg-author" style="cursor:pointer;">${escapeHTML(msg.sender_username)}</span>
                     ${isOwn ? '<span class="own-badge">YOU</span>' : ''}
                     <span class="msg-time">${timeStr}</span>
+                    <div class="msg-actions">
+                        <button class="action-emoji-btn" title="Like">👍</button>
+                        <button class="action-emoji-btn" title="Love">❤️</button>
+                        <button class="action-emoji-btn" title="Fire">🔥</button>
+                        <button class="action-emoji-btn" title="Laugh">😂</button>
+                    </div>
                 </div>
                 <div class="msg-content">${escapeHTML(msg.content)}</div>
             </div>
         `;
+
+        // Profile Click Listener
+        const avatarEl = card.querySelector('.user-avatar');
+        const authorEl = card.querySelector('.msg-author');
+        if (avatarEl) avatarEl.onclick = () => openUserProfileModal(msg.sender_id);
+        if (authorEl) authorEl.onclick = () => openUserProfileModal(msg.sender_id);
+
+        // Emoji Buttons Listeners
+        const emojiBtns = card.querySelectorAll('.action-emoji-btn');
+        emojiBtns.forEach(btn => {
+            btn.onclick = () => {
+                socket.emit('add_reaction', { message_id: msg.id, reaction: btn.innerText });
+            };
+        });
 
         messagesFeedEl.appendChild(card);
         scrollToBottom();

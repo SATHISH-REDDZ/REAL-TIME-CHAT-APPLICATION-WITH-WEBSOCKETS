@@ -4,6 +4,7 @@ from app.models.room_member import RoomMember
 from app.models.message import Message
 from app.models.conversation import Conversation
 from app.models.notification import Notification
+from app.models.reaction import MessageReaction
 
 __all__ = [
     'User',
@@ -11,5 +12,7 @@ __all__ = [
     'RoomMember',
     'Message',
     'Conversation',
-    'Notification'
+    'Notification',
+    'MessageReaction'
 ]
+

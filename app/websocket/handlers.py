@@ -110,3 +110,97 @@ def handle_status_change(data):
             'username': current_user.username,
             'status': status
         }, broadcast=True)
+
+def handle_typing(data):
+    if not current_user.is_authenticated:
+        return
+    target_type = data.get('target_type') # 'room' or 'user'
+    target_id = data.get('target_id')
+    if not target_id:
+        return
+
+    payload = {
+        'user_id': current_user.id,
+        'username': current_user.username,
+        'target_type': target_type,
+        'target_id': target_id
+    }
+
+    if target_type == 'room':
+        emit('user_typing', payload, to=f"room_{target_id}", include_self=False)
+    elif target_type == 'user':
+        emit('user_typing', payload, to=f"user_{target_id}")
+
+def handle_stop_typing(data):
+    if not current_user.is_authenticated:
+        return
+    target_type = data.get('target_type')
+    target_id = data.get('target_id')
+    if not target_id:
+        return
+
+    payload = {
+        'user_id': current_user.id,
+        'username': current_user.username,
+        'target_type': target_type,
+        'target_id': target_id
+    }
+
+    if target_type == 'room':
+        emit('user_stop_typing', payload, to=f"room_{target_id}", include_self=False)
+    elif target_type == 'user':
+        emit('user_stop_typing', payload, to=f"user_{target_id}")
+
+def handle_add_reaction(data):
+    if not current_user.is_authenticated:
+        return
+    message_id = data.get('message_id')
+    emoji = data.get('reaction')
+    if not message_id or not emoji:
+        return
+
+    from app.extensions import db
+    from app.models.reaction import MessageReaction
+    from app.models.message import Message
+
+    msg = db.session.get(Message, message_id)
+    if not msg:
+        return
+
+    # Check if reaction exists, toggle it
+    existing = MessageReaction.query.filter_by(
+        message_id=message_id,
+        user_id=current_user.id,
+        reaction=emoji
+    ).first()
+
+    if existing:
+        db.session.delete(existing)
+    else:
+        new_react = MessageReaction(
+            message_id=message_id,
+            user_id=current_user.id,
+            reaction=emoji
+        )
+        db.session.add(new_react)
+
+    db.session.commit()
+
+    # Get updated reactions summary
+    all_reactions = MessageReaction.query.filter_by(message_id=message_id).all()
+    react_summary = {}
+    for r in all_reactions:
+        react_summary[r.reaction] = react_summary.get(r.reaction, 0) + 1
+
+    payload = {
+        'message_id': message_id,
+        'reactions': react_summary
+    }
+
+    if msg.room_id:
+        emit('message_reaction_updated', payload, to=f"room_{msg.room_id}")
+    elif msg.conversation_id:
+        emit('message_reaction_updated', payload, to=f"user_{msg.sender_id}")
+        if msg.sender_id != current_user.id:
+            emit('message_reaction_updated', payload, to=f"user_{current_user.id}")
+

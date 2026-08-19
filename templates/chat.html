@@ -123,6 +123,11 @@
             <div class="messages-feed" id="messages-feed">
                 <!-- Messages populated dynamically -->
             </div>
+            <!-- Typing Indicator Bar -->
+            <div class="typing-indicator-bar" id="typing-indicator-bar" style="display: none;">
+                <span class="typing-dots"><span></span><span></span><span></span></span>
+                <span id="typing-text" class="typing-text">Someone is typing...</span>
+            </div>
         </div>
 
         <footer class="chat-footer">
@@ -137,6 +142,33 @@
             </form>
         </footer>
     </main>
+</div>
+
+<!-- Modal for User Profile Card -->
+<div class="modal" id="user-profile-modal" style="display: none;">
+    <div class="modal-card profile-preview-card">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-id-card"></i> User Profile</h3>
+            <button type="button" class="close-modal" id="close-user-modal-btn">&times;</button>
+        </div>
+        <div class="profile-modal-body">
+            <div class="user-avatar lg" id="modal-user-avatar">
+                SR
+                <span class="presence-dot online" id="modal-user-presence"></span>
+            </div>
+            <h2 class="profile-username" id="modal-user-name">User Name</h2>
+            <span class="profile-email" id="modal-user-email">email@example.com</span>
+            <div class="profile-bio-box">
+                <label>Bio</label>
+                <p id="modal-user-bio">No bio available.</p>
+            </div>
+            <div class="profile-modal-footer">
+                <button type="button" class="btn btn-primary" id="modal-send-dm-btn">
+                    <i class="fa-solid fa-paper-plane"></i> Send Direct Message
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- Modal for Creating Room -->
@@ -170,6 +202,7 @@
     </div>
 </div>
 {% endblock %}
+
 
 {% block extra_js %}
 <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
