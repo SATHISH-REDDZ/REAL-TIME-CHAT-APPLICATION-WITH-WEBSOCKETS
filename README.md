@@ -5,8 +5,93 @@ A full-stack, enterprise-style **Real-Time Chat Application** built with **Pytho
 The project is designed to demonstrate how modern real-time communication systems can be developed using a Python-based backend and WebSocket technology while maintaining a clean, modular, scalable, and maintainable project architecture.
 
 ---
+📌 Project Information
+Property	Value
+Project Type	Full-Stack Web Application
+Project Domain	Real-Time Communication / Web Application
+Project Name	Real-Time Chat Application with WebSockets
+Programming Language	Python 3.11
+Backend Framework	Flask
+Real-Time Technology	WebSockets
+Database	SQLite
+Frontend	HTML5, CSS3, JavaScript
+Authentication	User Registration, Login, Logout, Password Reset & Password Change
+Messaging	Real-Time Chat & Direct Messaging
+Chat Rooms	Public & Private Rooms
+Authorization	Room Membership & Access Control
+User Management	User Profiles & Administrative Management
+Presence System	Online, Away, DND & Offline
+Notifications	Real-Time Notifications
+Data Management	SQLite Database & Database Scripts
+Testing Framework	pytest
+Containerization	Docker & Docker Compose
+Development Environment	Visual Studio Code / Antigravity
+Version Control	Git & GitHub
+Operating System	Windows / Linux / macOS
+Project Status	✅ Completed
+License	MIT License
+🛠️ Tools & Technologies
+Technology	Purpose
+Python	Core backend programming
+Flask	Web application backend
+WebSockets	Real-time bidirectional communication
+SQLite	Relational database
+HTML5	Web page structure
+CSS3	User interface styling
+JavaScript	Frontend functionality and WebSocket handling
+pytest	Automated testing
+Docker	Application containerization
+Docker Compose	Container configuration
+Git	Version control
+GitHub	Source-code hosting
+Visual Studio Code / Antigravity	Development environment
+🔗 Official Technology Links
+🐍 Python: https://docs.python.org/3/
+🌐 Flask: https://flask.palletsprojects.com/
+⚡ WebSockets: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket
+🗄️ SQLite: https://www.sqlite.org/docs.html
+🟨 JavaScript: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+🧱 HTML5: https://developer.mozilla.org/en-US/docs/Web/HTML
+🎨 CSS3: https://developer.mozilla.org/en-US/docs/Web/CSS
+🧪 pytest: https://docs.pytest.org/
+🐳 Docker: https://docs.docker.com/
+🔧 Git: https://git-scm.com/doc
+🐙 GitHub: https://docs.github.com/
+💻 Visual Studio Code: https://code.visualstudio.com/docs
+📌 Project Overview
+
+The Real-Time Chat Application with WebSockets is a full-stack web application designed to provide fast and interactive communication between users.
+
+Unlike traditional request-response communication, the application uses WebSocket technology to maintain a persistent connection between the client and server. This allows messages, notifications, and presence updates to be delivered in real time without continuously refreshing the browser.
+
+🚀 Major Features
+🔐 User Registration & Authentication
+🔑 Login & Logout
+🔄 Password Reset
+🔒 Password Change
+👤 User Profiles
+🟢 Online Presence
+🟡 Away Status
+🔴 Do Not Disturb Status
+⚫ Offline Status
+💬 Real-Time Messaging
+✉️ Direct/Private Messaging
+🏠 Public Chat Rooms
+🔐 Private Chat Rooms
+👥 Room Membership Management
+🛡️ Authorization & Access Control
+🔔 Real-Time Notifications
+👨‍💼 Admin Dashboard
+👥 User Management
+🗄️ SQLite Database
+🧪 Automated Testing
+🐳 Docker Support
+📚 WebSocket Documentation
+🔧 Database Initialization & Seeding
+💾 Database Backup
 ## 🛠️ Tools & Technologies Used
 
+---
 - [Python](https://docs.python.org/3/) – Backend programming
 - [Flask](https://flask.palletsprojects.com/) – Web application framework
 - [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) – Real-time communication
