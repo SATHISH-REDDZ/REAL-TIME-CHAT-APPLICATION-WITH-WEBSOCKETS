@@ -46,6 +46,7 @@ Git	Version control
 GitHub	Source-code hosting
 Visual Studio Code / Antigravity	Development environment
 🔗 Official Technology Links
+
 🐍 Python: https://docs.python.org/3/
 
 🌐 Flask: https://flask.palletsprojects.com/
@@ -76,47 +77,85 @@ Visual Studio Code / Antigravity	Development environment
 The Real-Time Chat Application with WebSockets is a full-stack web application designed to provide fast and interactive communication between users.
 
 Unlike traditional request-response communication, the application uses WebSocket technology to maintain a persistent connection between the client and server. This allows messages, notifications, and presence updates to be delivered in real time without continuously refreshing the browser.
+---
 
 🚀 Major Features
+
 🔐 User Registration & Authentication
+
 🔑 Login & Logout
+
 🔄 Password Reset
+
 🔒 Password Change
+
 👤 User Profiles
+
 🟢 Online Presence
+
 🟡 Away Status
+
 🔴 Do Not Disturb Status
+
 ⚫ Offline Status
+
 💬 Real-Time Messaging
+
 ✉️ Direct/Private Messaging
+
 🏠 Public Chat Rooms
+
 🔐 Private Chat Rooms
+
 👥 Room Membership Management
+
 🛡️ Authorization & Access Control
+
 🔔 Real-Time Notifications
+
 👨‍💼 Admin Dashboard
+
 👥 User Management
+
 🗄️ SQLite Database
+
 🧪 Automated Testing
+
 🐳 Docker Support
+
 📚 WebSocket Documentation
+
 🔧 Database Initialization & Seeding
+
 💾 Database Backup
+---
 ## 🛠️ Tools & Technologies Used
 
 ---
 - [Python](https://docs.python.org/3/) – Backend programming
+
 - [Flask](https://flask.palletsprojects.com/) – Web application framework
+
 - [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) – Real-time communication
+
 - [SQLite](https://www.sqlite.org/docs.html) – Database management
+
 - [HTML5](https://developer.mozilla.org/en-US/docs/Web/HTML) – Frontend structure
+
 - [CSS3](https://developer.mozilla.org/en-US/docs/Web/CSS) – UI styling
+
 - [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) – Frontend functionality and WebSocket handling
+
 - [Docker](https://docs.docker.com/) – Containerization
+
 - [Docker Compose](https://docs.docker.com/compose/) – Container orchestration
+
 - [Git](https://git-scm.com/doc) – Version control
+
 - [GitHub](https://docs.github.com/) – Source-code hosting
+
 - [Visual Studio Code](https://code.visualstudio.com/docs) – Development environment
+
 - [pytest](https://docs.pytest.org/) – Automated testing
 ---
 
