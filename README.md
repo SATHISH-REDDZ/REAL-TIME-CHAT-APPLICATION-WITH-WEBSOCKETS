@@ -6,45 +6,85 @@ The project is designed to demonstrate how modern real-time communication system
 
 ---
 📌 Project Information
+
 Property	Value
+
 Project Type	Full-Stack Web Application
+
 Project Domain	Real-Time Communication / Web Application
+
 Project Name	Real-Time Chat Application with WebSockets
+
 Programming Language	Python 3.11
+
 Backend Framework	Flask
+
 Real-Time Technology	WebSockets
+
 Database	SQLite
+
 Frontend	HTML5, CSS3, JavaScript
+
 Authentication	User Registration, Login, Logout, Password Reset & Password Change
+
 Messaging	Real-Time Chat & Direct Messaging
+
 Chat Rooms	Public & Private Rooms
+
 Authorization	Room Membership & Access Control
+
 User Management	User Profiles & Administrative Management
+
 Presence System	Online, Away, DND & Offline
+
 Notifications	Real-Time Notifications
+
 Data Management	SQLite Database & Database Scripts
+
 Testing Framework	pytest
+
 Containerization	Docker & Docker Compose
+
 Development Environment	Visual Studio Code / Antigravity
+
 Version Control	Git & GitHub
+
 Operating System	Windows / Linux / macOS
+
 Project Status	✅ Completed
+
 License	MIT License
-🛠️ Tools & Technologies
+
 Technology	Purpose
+
 Python	Core backend programming
+
 Flask	Web application backend
+
 WebSockets	Real-time bidirectional communication
+
 SQLite	Relational database
+
 HTML5	Web page structure
+
 CSS3	User interface styling
+
 JavaScript	Frontend functionality and WebSocket handling
+
 pytest	Automated testing
+
 Docker	Application containerization
+
 Docker Compose	Container configuration
+
 Git	Version control
+
 GitHub	Source-code hosting
+
 Visual Studio Code / Antigravity	Development environment
+
+---
+
 🔗 Official Technology Links
 
 🐍 Python: https://docs.python.org/3/
