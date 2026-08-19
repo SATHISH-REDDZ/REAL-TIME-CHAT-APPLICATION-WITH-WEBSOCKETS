@@ -5,6 +5,22 @@ A full-stack, enterprise-style **Real-Time Chat Application** built with **Pytho
 The project is designed to demonstrate how modern real-time communication systems can be developed using a Python-based backend and WebSocket technology while maintaining a clean, modular, scalable, and maintainable project architecture.
 
 ---
+## 🛠️ Tools & Technologies Used
+
+- [Python](https://docs.python.org/3/) – Backend programming
+- [Flask](https://flask.palletsprojects.com/) – Web application framework
+- [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) – Real-time communication
+- [SQLite](https://www.sqlite.org/docs.html) – Database management
+- [HTML5](https://developer.mozilla.org/en-US/docs/Web/HTML) – Frontend structure
+- [CSS3](https://developer.mozilla.org/en-US/docs/Web/CSS) – UI styling
+- [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) – Frontend functionality and WebSocket handling
+- [Docker](https://docs.docker.com/) – Containerization
+- [Docker Compose](https://docs.docker.com/compose/) – Container orchestration
+- [Git](https://git-scm.com/doc) – Version control
+- [GitHub](https://docs.github.com/) – Source-code hosting
+- [Visual Studio Code](https://code.visualstudio.com/docs) – Development environment
+- [pytest](https://docs.pytest.org/) – Automated testing
+---
 
 ## 📌 Project Overview
 
