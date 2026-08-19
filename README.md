@@ -47,17 +47,30 @@ GitHub	Source-code hosting
 Visual Studio Code / Antigravity	Development environment
 🔗 Official Technology Links
 🐍 Python: https://docs.python.org/3/
+
 🌐 Flask: https://flask.palletsprojects.com/
+
 ⚡ WebSockets: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket
+
 🗄️ SQLite: https://www.sqlite.org/docs.html
+
 🟨 JavaScript: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+
 🧱 HTML5: https://developer.mozilla.org/en-US/docs/Web/HTML
+
 🎨 CSS3: https://developer.mozilla.org/en-US/docs/Web/CSS
+
 🧪 pytest: https://docs.pytest.org/
+
 🐳 Docker: https://docs.docker.com/
+
 🔧 Git: https://git-scm.com/doc
+
 🐙 GitHub: https://docs.github.com/
+
 💻 Visual Studio Code: https://code.visualstudio.com/docs
+
+---
 📌 Project Overview
 
 The Real-Time Chat Application with WebSockets is a full-stack web application designed to provide fast and interactive communication between users.
